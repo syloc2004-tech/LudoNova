@@ -1,5 +1,5 @@
 import SwiftUI
-
+import AVKit
 @MainActor
 final class AutoDemoModel: ObservableObject {
     @Published var isRunning = false
@@ -154,9 +154,6 @@ struct AutoControlView: View {
         .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
     }
 }
-
-import SwiftUI
-import AVKit
 
 struct NovaVideoView: View {
     @State private var player: AVPlayer?
