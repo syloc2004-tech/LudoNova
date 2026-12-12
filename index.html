@@ -7,115 +7,64 @@
 <title>تجافي ⎊</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:25px 15px;background:linear-gradient(145deg,#10091f,#281344,#090711);color:white;font-family:Arial,Tahoma,sans-serif}
-main{max-width:500px;margin:auto}
-header{text-align:center;padding:30px 10px}
-h1{font-size:38px;color:#d6a3ff;margin:0 0 10px}
-p{color:#cbb9dc}
-.panel{background:#1c122b;border:1px solid #68428c;border-radius:20px;padding:20px;margin:15px 0}
-.status{display:flex;justify-content:space-between;align-items:center}
-#state{color:#d6a3ff}
-button{border:0;border-radius:12px;padding:15px;font-size:17px;font-weight:bold;cursor:pointer;flex:1}
-.buttons{display:flex;gap:12px;margin-top:20px}
-#start{background:#c18aff;color:#190c29}
-#stop{background:#392747;color:white}
-button:disabled{opacity:.45}
-label{display:block;margin:20px 0 8px;color:#d9c8e9}
-input[type=range]{width:100%;accent-color:#c18aff}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{text-align:center;background:#291b3a;padding:20px;border-radius:14px}
-.number{font-size:30px;color:#d6a3ff;font-weight:bold}
-.small{font-size:13px;color:#cbb9dc;margin-top:6px}
-#log{font-size:13px;line-height:2;color:#d9c8e9;max-height:130px;overflow:auto}
-footer{text-align:center;font-size:12px;color:#a997ba;line-height:1.8;margin:20px}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ background:#10091c;color:white;font-family:Arial,sans-serif;
+ padding:20px
+}
+.panel{
+ width:100%;max-width:390px;padding:28px;
+ background:#211334;border:1px solid #7843a7;
+ border-radius:20px;text-align:center;
+ box-shadow:0 0 30px #7135a344
+}
+h1{color:#d5a3ff}
+input,button{
+ width:100%;padding:14px;margin-top:14px;
+ border-radius:10px;font-size:16px
+}
+input{background:#130c20;color:white;border:1px solid #8054a4}
+button{background:#a34de0;color:white;border:0;font-weight:bold}
+#app{display:none}
+.note{color:#c8b6d8;font-size:13px}
 </style>
 </head>
 <body>
-<main>
-<header>
-<h1>تجافي ⎊</h1>
-<p>لوحة التحكم التجريبية</p>
-</header>
-
-<section class="panel">
-<div class="status">
-<strong>حالة التشغيل</strong>
-<span id="state">متوقف</span>
-</div>
-<div class="buttons">
-<button id="start">بدء</button>
-<button id="stop" disabled>إيقاف</button>
-</div>
-
-<label>سرعة المحاكاة: <span id="speedVal">5</span> أحداث/ثانية</label>
-<input id="speed" type="range" min="1" max="20" value="5">
-
-<label>مدة التشغيل: <span id="durationVal">30</span> ثانية</label>
-<input id="duration" type="range" min="5" max="300" step="5" value="30">
-</section>
-
-<section class="panel stats">
-<div class="stat">
-<div class="number" id="count">0</div>
-<div class="small">الأحداث التجريبية</div>
-</div>
-<div class="stat">
-<div class="number" id="remaining">30</div>
-<div class="small">الوقت المتبقي</div>
-</div>
-</section>
-
-<section class="panel">
-<strong>سجل النشاط</strong>
-<div id="log">جاهز للتشغيل.</div>
-</section>
-
-<footer>
-هذه محاكاة مستقلة ولا تتصل بلعبة يلا لودو أو تتحكم بالمايك أو تتجاوز صلاحيات التطبيقات.
-</footer>
+<main class="panel">
+ <section id="login">
+  <h1>تجافي ⎊</h1>
+  <p>أدخل كود التفعيل للمتابعة</p>
+  <input id="license" type="password" placeholder="كود التفعيل">
+  <button onclick="activate()">تفعيل</button>
+  <p class="note" id="message"></p>
+ </section>
+ <section id="app">
+  <h1>تجافي ⎊</h1>
+  <p>تم فتح الواجهة بنجاح</p>
+  <button onclick="start()">بدء</button>
+  <button onclick="stop()">إيقاف</button>
+  <p id="status">متوقف</p>
+ </section>
 </main>
-
 <script>
-const el=id=>document.getElementById(id);
-let timer=null,elapsed=0,count=0;
+const ACTIVATION_CODE = "RAZVAN-TEJAFI";
 
-el("speed").oninput=()=>el("speedVal").textContent=el("speed").value;
-el("duration").oninput=()=>{
-el("durationVal").textContent=el("duration").value;
-if(!timer)el("remaining").textContent=el("duration").value;
-};
-
-function stop(message){
-if(timer){clearInterval(timer);timer=null;}
-el("state").textContent="متوقف";
-el("start").disabled=false;
-el("stop").disabled=true;
-if(message)el("log").textContent=message+"\n"+el("log").textContent;
+function activate(){
+ const value=document.getElementById("license").value.trim();
+ if(value===ACTIVATION_CODE){
+  document.getElementById("login").style.display="none";
+  document.getElementById("app").style.display="block";
+  document.getElementById("message").textContent="";
+ }else{
+  document.getElementById("message").textContent="كود التفعيل غير صحيح";
+ }
 }
-
-el("start").onclick=()=>{
-if(timer)return;
-elapsed=0;count=0;
-const total=Number(el("duration").value);
-const speed=Number(el("speed").value);
-el("count").textContent="0";
-el("remaining").textContent=total;
-el("log").textContent="بدأت المحاكاة.";
-el("state").textContent="يعمل";
-el("start").disabled=true;
-el("stop").disabled=false;
-
-timer=setInterval(()=>{
-elapsed++;
-count+=speed;
-el("count").textContent=count;
-el("remaining").textContent=Math.max(0,total-elapsed);
-if(elapsed%5===0)el("log").textContent="تم تسجيل "+count+" حدث تجريبي.\n"+el("log").textContent;
-if(elapsed>=total)stop("انتهت مدة المحاكاة.");
-},1000);
-};
-
-el("stop").onclick=()=>stop("تم إيقاف المحاكاة.");
+function start(){
+ document.getElementById("status").textContent="التشغيل بدأ";
+}
+function stop(){
+ document.getElementById("status").textContent="متوقف";
+}
 </script>
 </body>
 </html>
