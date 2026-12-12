@@ -1,0 +1,11 @@
+{
+  "name": "تجافي ⎊",
+  "short_name": "تجافي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090711",
+  "theme_color": "#090711",
+  "icons": []
+}
