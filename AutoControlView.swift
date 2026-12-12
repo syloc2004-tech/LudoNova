@@ -57,6 +57,8 @@ struct AutoControlView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
+                    NovaVideoView()
+                    
                     VStack(spacing: 9) {
                         Image(systemName: "mic.circle.fill")
                             .font(.system(size: 58))
