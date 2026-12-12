@@ -1,0 +1,22 @@
+name: LudoNova
+options:
+  bundleIdPrefix: com.ludonova
+  deploymentTarget:
+    iOS: "14.0"
+
+targets:
+  LudoNova:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        excludes:
+          - project.yml
+          - README_AR
+          - "*.mp4"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ludonova.app
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
