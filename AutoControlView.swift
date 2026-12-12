@@ -152,3 +152,50 @@ struct AutoControlView: View {
         .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16))
     }
 }
+
+import SwiftUI
+import AVKit
+
+struct NovaVideoView: View {
+    @State private var player: AVPlayer?
+
+    private let videoURL = URL(
+        string: "https://github.com/syloc2004-tech/LudoNova/raw/refs/heads/main/1403595797385417632.mp4"
+    )!
+
+    var body: some View {
+        ZStack {
+            if let player {
+                VideoPlayer(player: player)
+                    .disabled(true)
+            }
+
+            VStack {
+                Spacer()
+
+                Text("بغياب أخوي حر")
+                    .font(.system(size: 27, weight: .bold))
+                    .foregroundColor(.white)
+                    .shadow(color: .purple, radius: 8)
+
+                Spacer()
+
+                Text("© Tjafi | تجافي")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(.white.opacity(0.85))
+                    .padding(.bottom, 12)
+            }
+        }
+        .frame(height: 260)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .onAppear {
+            let videoPlayer = AVPlayer(url: videoURL)
+            player = videoPlayer
+            videoPlayer.play()
+        }
+        .onDisappear {
+            player?.pause()
+        }
+    }
+}
+
