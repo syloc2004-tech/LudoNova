@@ -1,3 +1,4 @@
+
 import SwiftUI
 
 @main
@@ -15,11 +16,24 @@ struct MainTabView: View {
     var body: some View {
         TabView {
             AutoControlView()
-                .tabItem { Label("الأوتو", systemImage: "waveform.path") }
+                .tabItem {
+                    Label("الأوتو", systemImage: "waveform.path")
+                }
+
+            TjafiOverlay()
+                .tabItem {
+                    Label("تجافي", systemImage: "sparkles")
+                }
+
             ActivityView()
-                .tabItem { Label("السجل", systemImage: "clock.arrow.circlepath") }
+                .tabItem {
+                    Label("السجل", systemImage: "clock.arrow.circlepath")
+                }
+
             AboutView()
-                .tabItem { Label("حول", systemImage: "info.circle") }
+                .tabItem {
+                    Label("حول", systemImage: "info.circle")
+                }
         }
         .tint(.cyan)
     }
